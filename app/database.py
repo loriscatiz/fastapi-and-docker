@@ -1,14 +1,20 @@
+import os
+from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from app.models import Base
 
-# Create engine once - this lives for the lifetime of your app
-engine = create_engine("sqlite:///app/db.sqlite3", echo=True)
+# Load environment variables from .env file
+load_dotenv()
 
-# SessionLocal is a factory - it creates sessions when you call it
+# Get the database URL from environment
+DATABASE_URL = os.getenv("DATABASE_URL") or ""
+
+# Create engine with the URL from env
+engine = create_engine(DATABASE_URL, echo=True)
+
 SessionLocal = sessionmaker(bind=engine)
 
 
-# This function is still useful for initial setup
 def init_db():
     Base.metadata.create_all(engine)
